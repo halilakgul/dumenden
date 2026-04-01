@@ -1,12 +1,12 @@
-package com.halil.game.screens;
+package com.nationarchitect.game.screens;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Array;
-import com.halil.game.Main;
-import com.halil.game.ui.AnimatedMenuButton;
-import com.halil.game.ui.SaveSlotPanel; 
-import com.halil.game.modules.GameMap; 
+import com.nationarchitect.game.Main;
+import com.nationarchitect.game.modules.GameMap;
+import com.nationarchitect.game.ui.AnimatedMenuButton;
+import com.nationarchitect.game.ui.SaveSlotPanel; 
 
 public class LoadGameScreen extends BaseScreen {
     private Array<SaveSlotPanel> saveSlots; 
