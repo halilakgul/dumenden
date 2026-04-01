@@ -1,3 +1,11 @@
+package com.halil.game.screens;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.halil.game.Main; // Kendi ana sınıfın
+import com.halil.game.ui.AnimatedMenuButton;
+import com.halil.game.ui.SettingsPanel;
+
 public class PauseScreen extends BaseScreen {
 
     private AnimatedMenuButton returnToGameBtn;
@@ -7,58 +15,23 @@ public class PauseScreen extends BaseScreen {
     private AnimatedMenuButton exitToDesktop;
 
     private SettingsPanel settingsPanel;
-
     private boolean isBlurred = true;
-
     private Table menuTable;
 
-    PauseScreen(GameManager game) {
+    public PauseScreen(Main game) { 
         super(game);
-        Gdx.input.setInputProcessor(stage);
-        
     }
 
+    @Override
     public void buildLayout() {
-
     }
 
+    @Override
     public void addListeners() {
-        returnToGameBtn.addListener(new ClickListener() {
-            public void clicked(InputEvent e, float x, float y) {
-                game.navigateTo(ScreenTypes.MAIN_GAME);
-            }
-        });
-
-        saveGameBtn.addListener(new ClickListener() {
-            public void clicked(InputEvent e, float x, float y) {
-                game.triggerManualSave();
-            }
-        });
-
-        settingsBtn.addListener(new ClickListener() {
-            public void clicked(InputEvent e, float x, float y) {
-                settingsPanel.toggle();
-            }
-        });
-
-
-        mainMenuBtn.addListener(new ClickListener() {
-            public void clicked(InputEvent e, float x, float y) {
-                game.navigateTo(ScreenTypes.MAIN_MENU);
-            }
-        });
+        // Buton fonksiyonları buraya
     }
 
-    public void onReturnClicked() {
-
+    @Override
+    public void refreshData() {
     }
-
-    public void onSettingsClicked() {
-
-    }
-
-    public void applyBlurEffect() {
-
-    }
-
 }

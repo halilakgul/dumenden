@@ -1,7 +1,9 @@
+package com.halil.game.ui;
+
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
+import com.halil.game.screens.BaseScreen;
 
 public class SettingsPanel extends UIPanel {
     private Slider volumeSlider;
@@ -10,17 +12,14 @@ public class SettingsPanel extends UIPanel {
     private CheckBox sfxToggle;
     private AnimatedMenuButton closeBtn;
     private AnimatedMenuButton applyBtn;
-    private boolean isVisible = false;
-    private NinePatchDrawable backgroundStyle;
 
-    SettingsPanel(BaseScreen rootScreen) {
+    public SettingsPanel(BaseScreen rootScreen) {
         super(rootScreen, "Settings");
         buildLayout();
     }
 
     public void buildLayout() {
-        Skin skin = rootScreen.getSkin();
-
+        Skin skin = rootScreen.getSkin(); 
         volumeSlider = new Slider(0f, 1f, 0.1f, false, skin);
         resolutionSelect = new SelectBox<>(skin);
         resolutionSelect.setItems("1280x720", "1920x1080");
@@ -29,22 +28,34 @@ public class SettingsPanel extends UIPanel {
         closeBtn = new AnimatedMenuButton("Close", skin);
         applyBtn = new AnimatedMenuButton("Apply", skin);
 
-       
-
+        container.add(new Label("SETTINGS", skin)).colspan(2).pad(20);
+        container.row();
+        container.add(new Label("Volume", skin)).pad(10);
+        container.add(volumeSlider).width(200);
+        container.row();
+        container.add(musicToggle).pad(10);
+        container.add(sfxToggle).pad(10);
+        container.row();
+        container.add(applyBtn).pad(20);
+        container.add(closeBtn).pad(20);
+        addListeners();
     }
 
-    public void show() {
-        super.show();
-        isVisible = true;
-    }
+    private void addListeners() {
+        closeBtn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                hide();
+            }
+        });
 
-    public void hide() {
-        super.hide();
-        isVisible = false;
-    }
-
-    public void updateVolume(float val) {
-        volumeSlider.setValue(val);
+        applyBtn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                applySettings();
+                hide();
+            }
+        });
     }
 
     public void applySettings() {
@@ -53,8 +64,11 @@ public class SettingsPanel extends UIPanel {
         boolean sfx = sfxToggle.isChecked();
     }
 
-    public void onBackClicked() {
-        hide();
+    @Override
+    public void refreshData() {
     }
 
+
+    public AnimatedMenuButton getCloseBtn() { return closeBtn; }
+    public AnimatedMenuButton getApplyBtn() { return applyBtn; }
 }
