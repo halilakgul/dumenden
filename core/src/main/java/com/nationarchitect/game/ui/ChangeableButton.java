@@ -1,9 +1,9 @@
-package com.halil.game.ui;
+package com.nationarchitect.game.ui;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
-import com.halil.game.modules.GameMap; 
+import com.nationarchitect.game.modules.GameMap; 
 
 public class ChangeableButton extends BaseGameButton {
     private Array<GameMap> mapList; 

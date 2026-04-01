@@ -1,4 +1,4 @@
-package com.halil.game.ui;
+package com.nationarchitect.game.ui;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 

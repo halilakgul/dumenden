@@ -1,4 +1,4 @@
-package com.halil.game.screens;
+package com.nationarchitect.game.screens;
 
 public enum ScreenTypes {
 

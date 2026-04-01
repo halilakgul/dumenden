@@ -1,10 +1,10 @@
-package com.halil.game.screens;
+package com.nationarchitect.game.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.halil.game.Main; // Kendi ana sınıfın
-import com.halil.game.ui.AnimatedMenuButton;
-import com.halil.game.ui.SettingsPanel;
+import com.nationarchitect.game.Main;
+import com.nationarchitect.game.ui.AnimatedMenuButton;
+import com.nationarchitect.game.ui.SettingsPanel;
 
 public class PauseScreen extends BaseScreen {
 

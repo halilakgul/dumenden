@@ -1,9 +1,9 @@
-package com.halil.game.ui;
+package com.nationarchitect.game.ui;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.halil.game.screens.BaseScreen;
+import com.nationarchitect.game.screens.BaseScreen;
 
 public class SaveSlotPanel extends UIPanel {
     private String saveDate;

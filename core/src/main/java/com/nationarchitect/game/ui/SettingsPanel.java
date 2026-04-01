@@ -1,9 +1,9 @@
-package com.halil.game.ui;
+package com.nationarchitect.game.ui;
 
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.halil.game.screens.BaseScreen;
+import com.nationarchitect.game.screens.BaseScreen;
 
 public class SettingsPanel extends UIPanel {
     private Slider volumeSlider;

@@ -1,4 +1,4 @@
-package com.halil.game;
+package com.nationarchitect.game;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.graphics.Texture;
