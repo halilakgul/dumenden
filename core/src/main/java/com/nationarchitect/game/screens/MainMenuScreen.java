@@ -26,11 +26,11 @@ public class MainMenuScreen extends BaseScreen {
         table.setFillParent(true); 
         stage.addActor(table);
 
-        newGameBtn = new AnimatedMenuButton("YENI OYUN", skin);
-        loadGameBtn = new AnimatedMenuButton("OYUN YUKLE", skin);
-        settingsBtn = new AnimatedMenuButton("AYARLAR", skin);
-        creditsBtn = new AnimatedMenuButton("YAPIMCILAR", skin);
-        quitBtn = new AnimatedMenuButton("CIKIS", skin);
+        newGameBtn = new AnimatedMenuButton("NEW GAME", skin);
+        loadGameBtn = new AnimatedMenuButton("LOAD GAME", skin);
+        settingsBtn = new AnimatedMenuButton("SETTINGS", skin);
+        creditsBtn = new AnimatedMenuButton("CREDITS", skin);
+        quitBtn = new AnimatedMenuButton("EXIT", skin);
 
         table.add(newGameBtn).fillX().uniformX().pad(10);
         table.row(); 

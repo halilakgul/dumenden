@@ -19,7 +19,7 @@ public class LoadGameScreen extends BaseScreen {
 
     public LoadGameScreen(Main game) {
         super(game);
-        // saveSlots = new Array<>();
+        saveSlots = new Array<>();
         buildLayout();
         addListeners();
     }
