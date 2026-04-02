@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # NationArchitect
 
 A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
@@ -35,3 +36,6 @@ For example, `core:clean` removes `build` folder only from the `core` project.
 =======
 # NationArchitect
 >>>>>>> f1def8f658cb0166eaf89996cf9ae5b196ba259d
+=======
+# NationArchitect
+>>>>>>> 58d48cabdc65abc6d00f2bc3adcb31281da8d6a4
