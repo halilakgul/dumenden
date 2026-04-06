@@ -17,7 +17,6 @@ public class Main extends Game {
 
     @Override
     public void render() {
-        // Ekranı temizle ve render'ı tetikle
         com.badlogic.gdx.utils.ScreenUtils.clear(0, 0, 0, 1);
         super.render();
     }

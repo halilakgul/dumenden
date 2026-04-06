@@ -17,7 +17,7 @@ public class MainMenuScreen extends BaseScreen {
     protected AnimatedMenuButton creditsBtn;
     protected AnimatedMenuButton quitBtn;
     private Skin localSkin;
-    private Texture backgroundTexture; // Arka plan mermisi
+    private Texture backgroundTexture; 
 
     public MainMenuScreen(Main game) {
         super(game);
@@ -29,17 +29,14 @@ public class MainMenuScreen extends BaseScreen {
 
     @Override
 public void buildLayout() {
-    // 1. Arka Plan (Sike sike en alta ekle)
     Image backgroundImage = new Image(backgroundTexture);
     backgroundImage.setFillParent(true);
     stage.addActor(backgroundImage);
 
-    // 2. Ana Tablo
     Table root = new Table();
     root.setFillParent(true);
     stage.addActor(root);
 
-    // 3. Buton Grubu (Tablo içinde tablo oç!)
     Table buttonTable = new Table();
 
     newGameBtn = new AnimatedMenuButton("NEW GAME", localSkin);
@@ -48,16 +45,12 @@ public void buildLayout() {
     creditsBtn = new AnimatedMenuButton("CREDITS", localSkin);
     quitBtn = new AnimatedMenuButton("QUIT", localSkin);
 
-    // Butonları sike sike (nizami) boyuta getir ve sola diz
-    // expandX() ve fillX() mermilerini sike sike (pardon, "asla") tek basina kullanma!
     buttonTable.add(newGameBtn).size(300, 60).left().padBottom(10).row();
     buttonTable.add(loadGameBtn).size(300, 60).left().padBottom(10).row();
     buttonTable.add(settingsBtn).size(300, 60).left().padBottom(10).row();
     buttonTable.add(creditsBtn).size(300, 60).left().padBottom(10).row();
     buttonTable.add(quitBtn).size(300, 60).left();
 
-    // KRİTİK NOKTA: Buton tablosunu sike sike (nizami) SOL ALTA mihla
-    // expand() ve fill() oç'luk yapmasin diye sadece expand() kullaniyoruz
     root.add(buttonTable).expand().bottom().left().padLeft(80).padBottom(100);
 }
 

@@ -31,14 +31,12 @@ public class SaveSlotPanel extends Table {
     public void buildLayout() {
         Skin skin = rootScreen.getSkin();
         
-        // Setting the background of this Table
         this.setBackground(skin.getDrawable("default-pane"));
         
         nameLabel = new Label(nationName, skin);
         infoLabel = new Label("Date: " + saveDate, skin);
         selectBtn = new StaticGameButton("SELECT", skin);
         
-        // Adding elements directly to "this" Table
         this.add(nameLabel).left().pad(10);
         this.add(infoLabel).expandX().center();
         this.add(selectBtn).right().pad(10);

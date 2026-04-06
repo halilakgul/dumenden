@@ -22,11 +22,9 @@ public class PauseScreen extends BaseScreen {
     private SettingsPanel settingsPanel;
     private Table menuTable;
     
-    // Figma cercevesi icin mermiler
     private Texture frameTexture;
     private Image frameImage;
     
-    // ASIL MERMI: Skin artik sike sike (yani "nizami olarak") burada!
     private Skin localSkin;
 
     public PauseScreen(Main game) { 
@@ -39,28 +37,22 @@ public class PauseScreen extends BaseScreen {
 
     @Override
     public void buildLayout() {
-        // 1. Figma cercevesini yukle (WorkingDir sayesinde yol backgrounds/ ile baslar)
         frameTexture = new Texture(Gdx.files.internal("backgrounds/pause_frame.png"));
         frameImage = new Image(frameTexture);
 
-        // 2. Ana tabloyu kur
         Table root = new Table();
         root.setFillParent(true);
         stage.addActor(root);
 
-        // 3. Cerceveyi arka plan yapan tablo
         Table frameTable = new Table();
         frameTable.setBackground(frameImage.getDrawable()); 
         
-        // 4. Butonlari artik localSkin ile mermi gibi (yani "nizami") olustur
-        // Stil ismi sike sike (pardon, "mutlaka") JSON'dakiyle ayni olmali (orn: "default").
-        returnToGameBtn = new AnimatedMenuButton("CONTINUE", localSkin);
+       
         saveGameBtn = new AnimatedMenuButton("SAVE GAME", localSkin);
         loadGameBtn = new AnimatedMenuButton("LOAD GAME", localSkin);
         mainMenuBtn = new AnimatedMenuButton("MAIN MENU", localSkin);
         exitToDesktop = new AnimatedMenuButton("EXIT TO DESKTOP", localSkin);
 
-        // Butonlari diz
         frameTable.add(returnToGameBtn).size(300, 50).padTop(80).padBottom(10).row();
         frameTable.add(saveGameBtn).size(300, 50).padBottom(10).row();
         frameTable.add(loadGameBtn).size(300, 50).padBottom(10).row();
@@ -74,15 +66,13 @@ public class PauseScreen extends BaseScreen {
     public void addListeners() {
         returnToGameBtn.addListener(new ClickListener() {
             @Override
-            public void clicked(InputEvent event, float x, float y) {
-                // Oyuna donme mantigi sike sike buraya!
+            public void clicked(InputEvent event, float x, float y) { //TO DO
             }
         });
 
         mainMenuBtn.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                // MainMenuScreen'e mermi gibi uçar
                 // game.setScreen(new MainMenuScreen(game)); 
             }
         });
@@ -90,7 +80,7 @@ public class PauseScreen extends BaseScreen {
         exitToDesktop.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.exit(); // Sike sike kapatir
+                Gdx.app.exit();
             }
         });
     }
@@ -98,7 +88,7 @@ public class PauseScreen extends BaseScreen {
     @Override
     public void dispose() {
         super.dispose();
-        // Bellek temizligi sike sike (nizami)!
+        //CLEANING THE MEMORY
         if (frameTexture != null) frameTexture.dispose();
         if (localSkin != null) localSkin.dispose(); 
     }

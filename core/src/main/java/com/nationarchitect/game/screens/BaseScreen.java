@@ -2,7 +2,6 @@ package com.nationarchitect.game.screens;
 
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
@@ -17,7 +16,7 @@ public abstract class BaseScreen implements Screen {
     protected static final float WIDTH  = 1920f;
     protected static final float HEIGHT = 1080f;
 
-    protected Main game; //gamemenager yerine maini ana sınıf olarak yazmak zorunda kaldım hata almamak için düzeltilecek
+    protected Main game; //TO DO, Implement Game Manager
     protected Stage stage;
     protected Skin skin;
     protected OrthographicCamera camera;
@@ -30,7 +29,7 @@ public abstract class BaseScreen implements Screen {
         this.viewport = new FitViewport(WIDTH, HEIGHT, camera);
         this.stage = new Stage(viewport);
         this.panels = new Array<>();
-        // this.skin = new Skin(Gdx.files.internal("ui/uiskin.json")); // skin asseti gerekli
+        // this.skin = new Skin(Gdx.files.internal("ui/uiskin.json")); //TO DO, needs a skin file
     }
 
     public abstract void buildLayout(); 

@@ -4,12 +4,12 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.Array;
 
 /**
  * GameMap is the core data and logic model for the game maps.
  * It handles asset loading, rendering, and state management.
  */
+
 public class GameMap {
     protected String mapName;
     protected Texture previewTexture;

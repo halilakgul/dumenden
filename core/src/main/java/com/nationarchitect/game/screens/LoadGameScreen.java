@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -22,7 +21,7 @@ public class LoadGameScreen extends BaseScreen {
     private AnimatedMenuButton loadSelectedBtn;
     private AnimatedMenuButton deleteBtn;
     private Texture previewTexture;
-    private Texture backgroundTexture; // Arka plan mermisi
+    private Texture backgroundTexture; 
     private Image previewImage;
     private Label stabilityLabel;
     private Label playTimeLabel;
@@ -33,7 +32,6 @@ public class LoadGameScreen extends BaseScreen {
         super(game);
         localSkin = new Skin(Gdx.files.internal("button.json"));
         
-        // Arka plani sike sike yukle oç!
         backgroundTexture = new Texture(Gdx.files.internal("backgrounds/load game screen.png"));
         
         saveSlots = new Array<>();
@@ -44,12 +42,10 @@ public class LoadGameScreen extends BaseScreen {
 
     @Override
     public void buildLayout() {
-    // 1. Arka Plan
         Image backgroundImage = new Image(backgroundTexture);
         backgroundImage.setFillParent(true);
         stage.addActor(backgroundImage);
 
-    // 2. İstatistikler (Sol altta mermi gibi kalıyorlar, dokunmadım!)
         Table statsTable = new Table();
         stabilityLabel = new Label("Stability: 85%", localSkin);
         playTimeLabel = new Label("Time: 12h 40m", localSkin);
@@ -59,7 +55,6 @@ public class LoadGameScreen extends BaseScreen {
         statsTable.bottom().left();
         stage.addActor(statsTable);
 
-    // --- 3. SAĞ TARAF: Butonlar (MANUEL KOORDİNAT - NOKTA ATIŞI) ---
         loadSelectedBtn = new AnimatedMenuButton("LOAD", localSkin);
         deleteBtn = new AnimatedMenuButton("DELETE", localSkin);
         backBtn = new AnimatedMenuButton("BACK TO MAIN MENU", localSkin);
@@ -67,8 +62,6 @@ public class LoadGameScreen extends BaseScreen {
         float btnWidth = 350f;
         float btnHeight = 65f;
     
-    // KRİTİK OÇ'LUK (Hata) DÜZELTME:
-    // Gdx.graphics.getWidth() bazen oç'luk yapar, stage genişliğini sike sike (nizami) kullanalım.
         float sWidth = stage.getViewport().getWorldWidth();
         float sHeight = stage.getViewport().getWorldHeight();
 
@@ -118,8 +111,7 @@ public class LoadGameScreen extends BaseScreen {
         }
     }
 
-    public void loadSaveFiles() {
-        // To be implemented
+    public void loadSaveFiles() { //TO DO 
     }
 
     public void updatePreview(GameMap map) {
@@ -143,7 +135,6 @@ public class LoadGameScreen extends BaseScreen {
     @Override
     public void dispose() {
         super.dispose();
-        // Bellek temizligi sike sike (nizami)!
         if (previewTexture != null) previewTexture.dispose();
         if (backgroundTexture != null) backgroundTexture.dispose(); // Unutma oç!
         if (localSkin != null) localSkin.dispose();

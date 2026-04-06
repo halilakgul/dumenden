@@ -14,7 +14,7 @@ public class ChangeableButton extends BaseGameButton {
     protected float growFactor = 1.2f;
     protected Color hoverColor = Color.BLUE;
 
-    // NewGameScreen'den gelen "new ChangeableButton(skin)" cagrisi icin
+    // NewGameScreen's ChangeableButton skin
     public ChangeableButton(Skin skin) {
         this("", skin);
     }
@@ -26,7 +26,7 @@ public class ChangeableButton extends BaseGameButton {
         setupClickListener();
     }
 
-    // NewGameScreen'de cagirilan "addOption" metodu
+    // NewGameScreen's "addOption" method
     public void addOption(String mapName) {
         GameMap newMap = new GameMap(mapName);
         this.mapList.add(newMap);
