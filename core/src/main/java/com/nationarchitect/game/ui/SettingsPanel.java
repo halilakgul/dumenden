@@ -1,44 +1,128 @@
 package com.nationarchitect.game.ui;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.nationarchitect.game.screens.BaseScreen;
 
 public class SettingsPanel extends UIPanel {
-    private Slider volumeSlider;
-    private SelectBox<String> resolutionSelect;
-    private CheckBox musicToggle;
-    private CheckBox sfxToggle;
+
+    private Slider musicSlider;
+    private Slider soundSlider;
+    private boolean autosaveOn = true;
+    private Label autosaveStatusLabel;
+    private Label autosaveDurationLabel;
+    private int autosaveDuration = 5;
     private AnimatedMenuButton closeBtn;
-    private AnimatedMenuButton applyBtn;
 
     public SettingsPanel(BaseScreen rootScreen) {
         super(rootScreen, "Settings");
-        buildLayout();
     }
 
+    @Override
     public void buildLayout() {
-        Skin skin = rootScreen.getSkin(); 
-        volumeSlider = new Slider(0f, 1f, 0.1f, false, skin);
-        resolutionSelect = new SelectBox<>(skin);
-        resolutionSelect.setItems("1280x720", "1920x1080");
-        musicToggle = new CheckBox(" Music", skin);
-        sfxToggle = new CheckBox(" SFX", skin);
-        closeBtn = new AnimatedMenuButton("Close", skin);
-        applyBtn = new AnimatedMenuButton("Apply", skin);
+        Skin skin = rootScreen.getSkin();
+        if (skin == null) return;
 
-        container.add(new Label("SETTINGS", skin)).colspan(2).pad(20);
-        container.row();
-        container.add(new Label("Volume", skin)).pad(10);
-        container.add(volumeSlider).width(200);
-        container.row();
-        container.add(musicToggle).pad(10);
-        container.add(sfxToggle).pad(10);
-        container.row();
-        container.add(applyBtn).pad(20);
-        container.add(closeBtn).pad(20);
+        this.clear();
+        this.setBackground(makePanelBg());
+        this.pad(20);
+
+        // Başlık
+        Label title = makeLabel("SETTINGS", 0x222222FF, 1.4f, skin);
+        this.add(title).colspan(2).center().padBottom(16).row();
+
+        // ── Music & Sound Effects ──
+        Label soundHeader = makeLabel("Music & Sound Effects", 0x222222FF, 1.0f, skin);
+        this.add(soundHeader).colspan(2).left().padBottom(10).row();
+
+        this.add(makeLabel("Music:", 0x555555FF, 0.8f, skin)).left().width(160);
+        musicSlider = makeSlider();
+        musicSlider.setValue(0.7f);
+        this.add(musicSlider).width(220).height(18).padBottom(8).row();
+
+        this.add(makeLabel("Sound Effect:", 0x555555FF, 0.8f, skin)).left().width(160);
+        soundSlider = makeSlider();
+        soundSlider.setValue(0.5f);
+        this.add(soundSlider).width(220).height(18).padBottom(16).row();
+
+        // ── Autosave ──
+        Label autosaveHeader = makeLabel("Autosave", 0x222222FF, 1.0f, skin);
+        this.add(autosaveHeader).colspan(2).left().padBottom(10).row();
+
+        this.add(makeLabel("Autosave:", 0x555555FF, 0.8f, skin)).left().width(160);
+        AnimatedMenuButton autosaveToggle = new AnimatedMenuButton("ON", skin);
+        autosaveStatusLabel = makeLabel("ON", 0x00AA55FF, 0.8f, skin);
+        autosaveToggle.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent e, float x, float y) {
+                autosaveOn = !autosaveOn;
+                autosaveStatusLabel.setText(autosaveOn ? "ON" : "OFF");
+                autosaveStatusLabel.setColor(autosaveOn ?
+                    new Color(0x00AA55FF) : new Color(0xFF4444FF));
+            }
+        });
+        this.add(autosaveToggle).size(80, 36).left().padBottom(8).row();
+
+        this.add(makeLabel("Autosave Duration:", 0x555555FF, 0.8f, skin)).left().width(160);
+        Table durationRow = new Table();
+        AnimatedMenuButton minusBtn = new AnimatedMenuButton("-", skin);
+        autosaveDurationLabel = makeLabel("5 min", 0x333333FF, 0.8f, skin);
+        AnimatedMenuButton plusBtn = new AnimatedMenuButton("+", skin);
+
+        minusBtn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent e, float x, float y) {
+                if (autosaveDuration > 1) {
+                    autosaveDuration--;
+                    autosaveDurationLabel.setText(autosaveDuration + " min");
+                }
+            }
+        });
+        plusBtn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent e, float x, float y) {
+                if (autosaveDuration < 60) {
+                    autosaveDuration++;
+                    autosaveDurationLabel.setText(autosaveDuration + " min");
+                }
+            }
+        });
+
+        durationRow.add(minusBtn).size(36, 36).padRight(8);
+        durationRow.add(autosaveDurationLabel).width(60);
+        durationRow.add(plusBtn).size(36, 36).padLeft(8);
+        this.add(durationRow).left().padBottom(16).row();
+
+        // ── Key Bindings ──
+        Label keyHeader = makeLabel("Key Bindings", 0x222222FF, 1.0f, skin);
+        this.add(keyHeader).colspan(2).left().padBottom(10).row();
+
+        addKeyRow("Zoom in:",       "Scroll Up",   skin);
+        addKeyRow("Zoom out:",      "Scroll Down", skin);
+        addKeyRow("Budget Screen:", "1",           skin);
+        addKeyRow("Tax Screen:",    "2",           skin);
+
+        // ── Close ──
+        closeBtn = new AnimatedMenuButton("CLOSE", skin);
+        this.add(closeBtn).colspan(2).center().padTop(20).size(200, 50);
+
         addListeners();
+    }
+
+    private void addKeyRow(String label, String key, Skin skin) {
+        this.add(makeLabel(label, 0x555555FF, 0.8f, skin)).left().width(160);
+        Label keyLabel = makeLabel(key, 0x333333FF, 0.8f, skin);
+        Table keyBox = new Table();
+        keyBox.setBackground(makeKeyBg());
+        keyBox.pad(4, 10, 4, 10);
+        keyBox.add(keyLabel);
+        this.add(keyBox).left().padBottom(8).row();
     }
 
     private void addListeners() {
@@ -48,27 +132,65 @@ public class SettingsPanel extends UIPanel {
                 hide();
             }
         });
-
-        applyBtn.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                applySettings();
-                hide();
-            }
-        });
     }
 
-    public void applySettings() {
-        float vol = volumeSlider.getValue();
-        boolean music = musicToggle.isChecked();
-        boolean sfx = sfxToggle.isChecked();
+    private Slider makeSlider() {
+        Pixmap bgPix = new Pixmap(1, 18, Pixmap.Format.RGBA8888);
+        bgPix.setColor(new Color(0.3f, 0.3f, 0.4f, 1f));
+        bgPix.fill();
+        TextureRegionDrawable bg = new TextureRegionDrawable(new TextureRegion(new Texture(bgPix)));
+        bgPix.dispose();
+
+        Pixmap fillPix = new Pixmap(1, 18, Pixmap.Format.RGBA8888);
+        fillPix.setColor(new Color(0.5f, 0.5f, 0.7f, 1f));
+        fillPix.fill();
+        TextureRegionDrawable fill = new TextureRegionDrawable(new TextureRegion(new Texture(fillPix)));
+        fillPix.dispose();
+
+        Pixmap knobPix = new Pixmap(18, 18, Pixmap.Format.RGBA8888);
+        knobPix.setColor(Color.WHITE);
+        knobPix.fillCircle(9, 9, 9);
+        TextureRegionDrawable knob = new TextureRegionDrawable(new TextureRegion(new Texture(knobPix)));
+        knobPix.dispose();
+
+        Slider.SliderStyle style = new Slider.SliderStyle();
+        style.background = bg;
+        style.knobBefore = fill;
+        style.knob = knob;
+        return new Slider(0f, 1f, 0.01f, false, style);
+    }
+
+    private TextureRegionDrawable makePanelBg() {
+        int w = 560, h = 780;
+        Pixmap pix = new Pixmap(w, h, Pixmap.Format.RGBA8888);
+        pix.setColor(new Color(0.2f, 0.25f, 0.45f, 0.97f));
+        pix.fill();
+        pix.setColor(new Color(0.5f, 0.55f, 0.8f, 1f));
+        pix.drawRectangle(0, 0, w, h);
+        pix.drawRectangle(1, 1, w - 2, h - 2);
+        TextureRegionDrawable d = new TextureRegionDrawable(new TextureRegion(new Texture(pix)));
+        pix.dispose();
+        return d;
+    }
+
+    private TextureRegionDrawable makeKeyBg() {
+        Pixmap pix = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        pix.setColor(new Color(0.35f, 0.4f, 0.6f, 1f));
+        pix.fill();
+        TextureRegionDrawable d = new TextureRegionDrawable(new TextureRegion(new Texture(pix)));
+        pix.dispose();
+        return d;
+    }
+
+    private Label makeLabel(String text, int rgba, float scale, Skin skin) {
+        Label.LabelStyle s = new Label.LabelStyle();
+        s.font = skin.getFont("default-font");
+        s.fontColor = new Color(rgba);
+        Label l = new Label(text, s);
+        l.setFontScale(scale);
+        return l;
     }
 
     @Override
-    public void refreshData() {
-    }
-
-
-    public AnimatedMenuButton getCloseBtn() { return closeBtn; }
-    public AnimatedMenuButton getApplyBtn() { return applyBtn; }
+    public void refreshData() {}
 }

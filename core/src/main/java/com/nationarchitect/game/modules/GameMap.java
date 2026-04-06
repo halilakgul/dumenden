@@ -4,11 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-/**
- * GameMap is the core data and logic model for the game maps.
- * It handles asset loading, rendering, and state management.
- */
+import com.badlogic.gdx.utils.Array;
 
 public class GameMap {
     protected String mapName;
@@ -17,78 +13,62 @@ public class GameMap {
     protected boolean isBlurred;
     protected Texture lastSnapshot;
     protected Camera mapCamera;
-    
-    // Future expansion for regional gameplay
-    // protected Array<Region> regions; 
+    protected Array<Region> regions;
 
     public GameMap(String mapName) {
         this.mapName = mapName;
         this.isBlurred = false;
-        // Pre-emptive loading or logic initialization
+        this.regions = new Array<>();
         loadMapData();
+        initRegions();
+    }
+    private void initRegions() {
+    regions.add(new Region(0, "Marmara",             0,   300, 220, 280));
+    regions.add(new Region(1, "Aegean",              0,    50, 220, 250));
+    regions.add(new Region(2, "Mediterranean",     150,     0, 450, 200));
+    regions.add(new Region(3, "Central Anatolia",  220,   150, 380, 280));
+    regions.add(new Region(4, "Black Sea",         240, 430, 600, 150));
+    regions.add(new Region(5, "Eastern Anatolia",  600, 300, 450, 280));
+    regions.add(new Region(6, "Southeastern Anatolia", 550, 50, 350, 180));
+}
+
+    public Region getRegionAt(float x, float y) {
+        for (Region r : regions) {
+            if (r.contains(x, y)) return r;
+        }
+        return null;
     }
 
+    public Array<Region> getRegions() { return regions; }
+
     public void prewatch() {
-        // Prepare the preview texture if it doesn't exist
         if (previewTexture == null) {
             String path = "maps/previews/" + mapName.toLowerCase() + "_preview.png";
             if (Gdx.files.internal(path).exists()) {
                 previewTexture = new Texture(Gdx.files.internal(path));
             }
         }
-        System.out.println("Preview prepared for: " + mapName);
     }
 
     public void loadMapData() {
-        // Load the actual background texture for the gameplay
-        String bgPath = "maps/backgrounds/" + mapName.toLowerCase() + "_bg.png";
-        if (Gdx.files.internal(bgPath).exists()) {
-            backgroundTexture = new Texture(Gdx.files.internal(bgPath));
-        }
-        System.out.println("Map data loaded for: " + mapName);
+    if (Gdx.files.internal("map/turkey.png").exists()) {
+        backgroundTexture = new Texture(Gdx.files.internal("map/turkey.png"));
     }
+}
 
     public void renderMap(SpriteBatch batch) {
         if (backgroundTexture != null) {
-            // Draw the background at the origin
             batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         }
     }
 
-    public void setBlur(boolean status) {
-        this.isBlurred = status;
-        // In a real scenario, you'd apply a shader here to the batch
-        System.out.println("Blur status for " + mapName + ": " + status);
-    }
-
-    public Texture captureSnapshot() {
-        // Logic to capture the current frame buffer would go here
-        return lastSnapshot;
-    }
-
-    public void onRegionClick(int id) {
-        System.out.println("Region " + id + " clicked on map: " + mapName);
-    }
-
-    public void addMapListeners() {
-        // Input processing for map interactions (pan, zoom, click)
-    }
-
-    public void saveCurrentState() {
-        // Serialize map progress to a save file
-        System.out.println("Saving state for: " + mapName);
-    }
-
-    // Standard Getters
-    public String getMapName() {
-        return mapName;
-    }
-
-    public String getName() {
-        return mapName; 
-    }
-
-    public Texture getPreviewTexture() {
-        return previewTexture;
-    }
+    public void setBlur(boolean status)      { this.isBlurred = status; }
+    public Texture captureSnapshot()         { return lastSnapshot; }
+    public void onRegionClick(int id)        { System.out.println("Region " + id + " clicked"); }
+    public void addMapListeners()            {}
+    public void saveCurrentState()           { System.out.println("Saving: " + mapName); }
+    public String getMapName()               { return mapName; }
+    public String getName()                  { return mapName; }
+    public Texture getPreviewTexture()       { return previewTexture; }
+    public Texture getBackgroundTexture()    { return backgroundTexture; }
 }

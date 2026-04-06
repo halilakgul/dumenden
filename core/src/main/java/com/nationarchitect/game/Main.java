@@ -2,8 +2,6 @@ package com.nationarchitect.game;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.nationarchitect.game.screens.PauseScreen;
-import com.nationarchitect.game.screens.LoadGameScreen;
 import com.nationarchitect.game.screens.MainMenuScreen;
 
 public class Main extends Game {
@@ -12,7 +10,7 @@ public class Main extends Game {
     @Override
     public void create() {
         batch = new SpriteBatch();
-        this.setScreen(new LoadGameScreen(this));
+        this.setScreen(new MainMenuScreen(this));
     }
 
     @Override

@@ -4,33 +4,30 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin; // Skin'i buraya sike sike ekledik
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.nationarchitect.game.Main;
 import com.nationarchitect.game.ui.AnimatedMenuButton;
-import com.nationarchitect.game.ui.SettingsPanel;
 
 public class PauseScreen extends BaseScreen {
+
+    private GameScreen gameScreen;
 
     private AnimatedMenuButton returnToGameBtn;
     private AnimatedMenuButton saveGameBtn;
     private AnimatedMenuButton loadGameBtn;
+    private AnimatedMenuButton settingsBtn;
     private AnimatedMenuButton mainMenuBtn;
     private AnimatedMenuButton exitToDesktop;
 
-    private SettingsPanel settingsPanel;
-    private Table menuTable;
-    
     private Texture frameTexture;
-    private Image frameImage;
-    
     private Skin localSkin;
 
-    public PauseScreen(Main game) { 
+    public PauseScreen(Main game, GameScreen gameScreen) {
         super(game);
+        this.gameScreen = gameScreen;
         localSkin = new Skin(Gdx.files.internal("button.json"));
-        
         buildLayout();
         addListeners();
     }
@@ -38,42 +35,66 @@ public class PauseScreen extends BaseScreen {
     @Override
     public void buildLayout() {
         frameTexture = new Texture(Gdx.files.internal("backgrounds/pause_frame.png"));
-        frameImage = new Image(frameTexture);
+        Image frameImage = new Image(frameTexture);
+        frameImage.setFillParent(true);
+        stage.addActor(frameImage);
+
+        returnToGameBtn = new AnimatedMenuButton("RETURN TO GAME", localSkin);
+        saveGameBtn     = new AnimatedMenuButton("SAVE GAME",      localSkin);
+        loadGameBtn     = new AnimatedMenuButton("LOAD GAME",      localSkin);
+        settingsBtn     = new AnimatedMenuButton("SETTINGS",       localSkin);
+        mainMenuBtn     = new AnimatedMenuButton("MAIN MENU",      localSkin);
+        exitToDesktop   = new AnimatedMenuButton("EXIT TO DESKTOP",localSkin);
 
         Table root = new Table();
         root.setFillParent(true);
         stage.addActor(root);
 
-        Table frameTable = new Table();
-        frameTable.setBackground(frameImage.getDrawable()); 
-        
-       
-        saveGameBtn = new AnimatedMenuButton("SAVE GAME", localSkin);
-        loadGameBtn = new AnimatedMenuButton("LOAD GAME", localSkin);
-        mainMenuBtn = new AnimatedMenuButton("MAIN MENU", localSkin);
-        exitToDesktop = new AnimatedMenuButton("EXIT TO DESKTOP", localSkin);
+        Table menu = new Table();
+        menu.add(returnToGameBtn).size(300, 50).padBottom(10).row();
+        menu.add(saveGameBtn)    .size(300, 50).padBottom(10).row();
+        menu.add(loadGameBtn)    .size(300, 50).padBottom(10).row();
+        menu.add(settingsBtn)    .size(300, 50).padBottom(10).row();
+        menu.add(mainMenuBtn)    .size(300, 50).padBottom(10).row();
+        menu.add(exitToDesktop)  .size(300, 50);
 
-        frameTable.add(returnToGameBtn).size(300, 50).padTop(80).padBottom(10).row();
-        frameTable.add(saveGameBtn).size(300, 50).padBottom(10).row();
-        frameTable.add(loadGameBtn).size(300, 50).padBottom(10).row();
-        frameTable.add(mainMenuBtn).size(300, 50).padBottom(10).row();
-        frameTable.add(exitToDesktop).size(300, 50).padBottom(40);
-
-        root.add(frameTable).width(frameTexture.getWidth()).height(frameTexture.getHeight());
+        root.add(menu).center();
     }
 
     @Override
     public void addListeners() {
         returnToGameBtn.addListener(new ClickListener() {
             @Override
-            public void clicked(InputEvent event, float x, float y) { //TO DO
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(gameScreen);
+            }
+        });
+
+        saveGameBtn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                // TO DO: save logic
+            }
+        });
+
+        loadGameBtn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                // TO DO: load logic
+            }
+        });
+
+        settingsBtn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new SettingsScreen(game, PauseScreen.this));
             }
         });
 
         mainMenuBtn.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                // game.setScreen(new MainMenuScreen(game)); 
+                game.setScreen(new MainMenuScreen(game));
             }
         });
 
@@ -88,8 +109,7 @@ public class PauseScreen extends BaseScreen {
     @Override
     public void dispose() {
         super.dispose();
-        //CLEANING THE MEMORY
         if (frameTexture != null) frameTexture.dispose();
-        if (localSkin != null) localSkin.dispose(); 
+        if (localSkin != null) localSkin.dispose();
     }
 }

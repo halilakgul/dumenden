@@ -55,28 +55,42 @@ public void buildLayout() {
 }
 
     @Override
-    public void addListeners() {
-        newGameBtn.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                game.setScreen(new NewGameScreen(game));
-            }
-        });
+public void addListeners() {
+    newGameBtn.addListener(new ClickListener() {
+        @Override
+        public void clicked(InputEvent event, float x, float y) {
+            game.setScreen(new NewGameScreen(game));
+        }
+    });
 
-        loadGameBtn.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                game.setScreen(new LoadGameScreen(game));
-            }
-        });
+    loadGameBtn.addListener(new ClickListener() {
+        @Override
+        public void clicked(InputEvent event, float x, float y) {
+            game.setScreen(new LoadGameScreen(game));
+        }
+    });
 
-        quitBtn.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.exit();
-            }
-        });
-    }
+    creditsBtn.addListener(new ClickListener() {
+        @Override
+        public void clicked(InputEvent event, float x, float y) {
+            game.setScreen(new CreditsScreen(game)); 
+        }
+    });
+
+    settingsBtn.addListener(new ClickListener() {
+        @Override
+        public void clicked(InputEvent event, float x, float y) {
+            game.setScreen(new SettingsScreen(game, MainMenuScreen.this)); 
+        }
+    });
+
+    quitBtn.addListener(new ClickListener() {
+        @Override
+        public void clicked(InputEvent event, float x, float y) {
+            Gdx.app.exit();
+        }
+    });
+}
 
     @Override
     public void dispose() {

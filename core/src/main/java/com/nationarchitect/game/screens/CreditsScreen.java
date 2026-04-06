@@ -18,7 +18,7 @@ public class CreditsScreen extends BaseScreen {
     public CreditsScreen(Main game) {
         super(game);
         localSkin = new Skin(Gdx.files.internal("button.json")); 
-        backgroundTexture = new Texture(Gdx.files.internal("backgrounds/credits_bg.png"));
+        backgroundTexture = new Texture(Gdx.files.internal("backgrounds/main menu screen.png"));
         
         buildLayout();
         addListeners();
@@ -35,10 +35,10 @@ public class CreditsScreen extends BaseScreen {
         stage.addActor(root);
 
         Label title = new Label("CREDITS", localSkin);
-        Label devA = new Label("Halil Akgül", localSkin);
-        Label devB = new Label("Arda Aslan Kırdar", localSkin);
+        Label devA = new Label("Halil Akgul", localSkin);
+        Label devB = new Label("Arda Aslan Kirdar", localSkin);
         Label devC = new Label("Selim Enes Sezer", localSkin);
-        Label devD = new Label("İlker Can Kaplan", localSkin);
+        Label devD = new Label("Ilker Can Kaplan", localSkin);
 
         root.add(title).padBottom(50).row();
         root.add(devA).padBottom(10).row();
