@@ -30,7 +30,7 @@ public class LoadGameScreen extends BaseScreen {
 
     public LoadGameScreen(Main game) {
         super(game);
-        localSkin = new Skin(Gdx.files.internal("button.json"));
+        localSkin = new Skin(Gdx.files.internal("button1.json"), new com.badlogic.gdx.graphics.g2d.TextureAtlas(Gdx.files.internal("button1.atlas")));
         
         backgroundTexture = new Texture(Gdx.files.internal("backgrounds/load game screen.png"));
         

@@ -19,8 +19,8 @@ public class SettingsScreen extends BaseScreen {
         this.parentScreen = parentScreen; 
         
         // Önemli: Önce skin ve texture yüklenmeli
-        localSkin = new Skin(Gdx.files.internal("button.json")); 
-        backgroundTexture = new Texture(Gdx.files.internal("backgrounds/main menu screen.png"));
+        localSkin = new Skin(Gdx.files.internal("button1.json"), new com.badlogic.gdx.graphics.g2d.TextureAtlas(Gdx.files.internal("button1.atlas"))); 
+        backgroundTexture = new Texture(Gdx.files.internal("backgrounds/pause frame.png"));
         
         // Layout kurulumu şimdi yapılmalı
         buildLayout();

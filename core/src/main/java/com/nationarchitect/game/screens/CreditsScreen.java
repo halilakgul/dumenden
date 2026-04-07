@@ -17,8 +17,8 @@ public class CreditsScreen extends BaseScreen {
 
     public CreditsScreen(Main game) {
         super(game);
-        localSkin = new Skin(Gdx.files.internal("button.json")); 
-        backgroundTexture = new Texture(Gdx.files.internal("backgrounds/main menu screen.png"));
+        localSkin = new Skin(Gdx.files.internal("button1.json"), new com.badlogic.gdx.graphics.g2d.TextureAtlas(Gdx.files.internal("button1.atlas"))); 
+        backgroundTexture = new Texture(Gdx.files.internal("backgrounds/pause frame.png"));
         
         buildLayout();
         addListeners();
@@ -32,22 +32,28 @@ public class CreditsScreen extends BaseScreen {
 
         Table root = new Table();
         root.setFillParent(true);
+        root.top().padTop(40);
         stage.addActor(root);
 
         Label title = new Label("CREDITS", localSkin);
+        title.setFontScale(3.0f);
         Label devA = new Label("Halil Akgul", localSkin);
         Label devB = new Label("Arda Aslan Kirdar", localSkin);
         Label devC = new Label("Selim Enes Sezer", localSkin);
         Label devD = new Label("Ilker Can Kaplan", localSkin);
+        devA.setFontScale(2.0f);
+        devB.setFontScale(2.0f);
+        devC.setFontScale(2.0f);
+        devD.setFontScale(2.0f);
 
-        root.add(title).padBottom(50).row();
-        root.add(devA).padBottom(10).row();
-        root.add(devB).padBottom(10).row();
-        root.add(devC).padBottom(10).row();
-        root.add(devD).padBottom(50).row();
+        root.add(title).center().padBottom(200).row();
+        root.add(devA).center().padBottom(20).row();
+        root.add(devB).center().padBottom(20).row();
+        root.add(devC).center().padBottom(20).row();
+        root.add(devD).center().padBottom(60).row();
 
         backBtn = new AnimatedMenuButton("BACK", localSkin);
-        root.add(backBtn).size(200, 60);
+        root.add(backBtn).center().size(300, 80);
     }
 
     @Override

@@ -21,7 +21,7 @@ public class MainMenuScreen extends BaseScreen {
 
     public MainMenuScreen(Main game) {
         super(game);
-        localSkin = new Skin(Gdx.files.internal("button.json"));
+        localSkin = new Skin(Gdx.files.internal("button1.json"), new com.badlogic.gdx.graphics.g2d.TextureAtlas(Gdx.files.internal("button1.atlas")));
         backgroundTexture = new Texture(Gdx.files.internal("backgrounds/main menu screen.png"));
         buildLayout();
         addListeners();

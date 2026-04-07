@@ -8,31 +8,27 @@ import com.badlogic.gdx.utils.Array;
 import com.nationarchitect.game.modules.GameMap;
 
 public class ChangeableButton extends BaseGameButton {
+    private Array<String> options;
     private Array<GameMap> mapList;
     private int currentIndex = 0;
     private GameMap selectedMap;
-    protected float growFactor = 1.2f;
-    protected Color hoverColor = Color.BLUE;
 
-    // NewGameScreen's ChangeableButton skin
     public ChangeableButton(Skin skin) {
         this("", skin);
     }
 
     public ChangeableButton(String text, Skin skin) {
         super(text, skin);
+        this.options = new Array<>();
         this.mapList = new Array<>();
         applyTheme();
         setupClickListener();
     }
 
-    // NewGameScreen's "addOption" method
     public void addOption(String mapName) {
-        GameMap newMap = new GameMap(mapName);
-        this.mapList.add(newMap);
-        if (mapList.size == 1) {
-            updateSelection(0);
-        }
+        options.add(mapName);
+        mapList.add(new GameMap(mapName));
+        if (mapList.size == 1) updateSelection(0);
     }
 
     private void setupClickListener() {
@@ -53,16 +49,11 @@ public class ChangeableButton extends BaseGameButton {
 
     private void updateSelection(int index) {
         this.selectedMap = mapList.get(index);
-        this.setText(selectedMap.getName());
+        this.setText("< " + selectedMap.getName() + " >");
     }
 
-    public String getSelectedOption() {
-        return selectedMap != null ? selectedMap.getName() : "";
-    }
-
-    public GameMap getSelectedMap() {
-        return selectedMap;
-    }
+    public String getSelectedOption()  { return selectedMap != null ? selectedMap.getName() : ""; }
+    public GameMap getSelectedMap()    { return selectedMap; }
 
     public void setMapList(Array<GameMap> maps) {
         this.mapList = maps;
@@ -71,8 +62,7 @@ public class ChangeableButton extends BaseGameButton {
 
     @Override
     public void applyTheme() {
-        if (this.getStyle() != null) {
-            this.getStyle().overFontColor = hoverColor;
-        }
+        if (this.getStyle() != null)
+            this.getStyle().overFontColor = new Color(0f, 0.9f, 1f, 1f);
     }
 }

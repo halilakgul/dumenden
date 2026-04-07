@@ -27,14 +27,14 @@ public class PauseScreen extends BaseScreen {
     public PauseScreen(Main game, GameScreen gameScreen) {
         super(game);
         this.gameScreen = gameScreen;
-        localSkin = new Skin(Gdx.files.internal("button.json"));
+        localSkin = new Skin(Gdx.files.internal("button1.json"), new com.badlogic.gdx.graphics.g2d.TextureAtlas(Gdx.files.internal("button1.atlas")));
         buildLayout();
         addListeners();
     }
 
     @Override
     public void buildLayout() {
-        frameTexture = new Texture(Gdx.files.internal("backgrounds/pause_frame.png"));
+        frameTexture = new Texture(Gdx.files.internal("backgrounds/pause frame.png"));
         Image frameImage = new Image(frameTexture);
         frameImage.setFillParent(true);
         stage.addActor(frameImage);

@@ -31,7 +31,7 @@ public class NewGameScreen extends BaseScreen {
 
     public NewGameScreen(Main game) {
         super(game);
-        localSkin = new Skin(Gdx.files.internal("button.json"));
+        localSkin = new Skin(Gdx.files.internal("button1.json"), new com.badlogic.gdx.graphics.g2d.TextureAtlas(Gdx.files.internal("button1.atlas")));
         backgroundTexture = new Texture(Gdx.files.internal("backgrounds/new game screen.png"));
         mapPreviewTexture = new Texture(Gdx.files.internal("map/turkeyRegion.png"));
         buildLayout();
@@ -62,7 +62,9 @@ public class NewGameScreen extends BaseScreen {
         mapPreviewImage = new Image(mapPreviewTexture);
         leftColumn.add(mapPreviewImage).size(500, 250).left().padBottom(16).row();
 
-        mapSelector = new ChangeableButton("MAP 1 SELECTED", localSkin);
+        mapSelector = new ChangeableButton(localSkin);
+        mapSelector.addOption("map1");
+        mapSelector.addOption("map2");
         leftColumn.add(mapSelector).width(300).height(50).left().row();
 
         // SAĞ SÜTUN
@@ -73,7 +75,7 @@ public class NewGameScreen extends BaseScreen {
         tfStyle.font = localSkin.getFont("default-font");
         tfStyle.fontColor = new Color(0x00E5FFFF);
         tfStyle.messageFontColor = new Color(0x888888FF);
-        tfStyle.background = localSkin.getDrawable("Stylized Game UI Button (Community)");
+        tfStyle.background = localSkin.getDrawable("button");
 
         nicknameField = new TextField("", tfStyle);
         nicknameField.setMessageText("Enter Nation Name...");

@@ -24,6 +24,7 @@ public class RegionalDataPanel extends UIPanel {
     public void buildLayout() {
         Skin skin = rootScreen.getSkin();
         if (skin == null) return;
+
         this.clear();
         this.setBackground(makePanelBg());
         this.pad(20);
@@ -52,7 +53,6 @@ public class RegionalDataPanel extends UIPanel {
         Label lbl = makeLabel(name, 0xCCCCCCFF, 0.85f, skin);
         Slider slider = new Slider(0f, 100f, 1f, false, makeSliderStyle());
         slider.setValue(defaultValue);
-
         this.add(lbl).left().width(140).padBottom(10);
         this.add(slider).width(220).height(20).padBottom(10).row();
         return slider;
@@ -63,6 +63,15 @@ public class RegionalDataPanel extends UIPanel {
         if (region == null) return;
 
         regionNameLabel.setText(region.getName().toUpperCase());
+
+        // Listener birikimini önlemek için slider'ları temizle ve yeniden ata
+        securitySlider.clearListeners();
+        industrySlider.clearListeners();
+        healthSlider.clearListeners();
+        educationSlider.clearListeners();
+        happinessSlider.clearListeners();
+        populationSlider.clearListeners();
+
         securitySlider.setValue(region.getSecurity());
         industrySlider.setValue(region.getIndustry());
         healthSlider.setValue(region.getHealth());
@@ -70,13 +79,12 @@ public class RegionalDataPanel extends UIPanel {
         happinessSlider.setValue(region.getHappiness());
         populationSlider.setValue(region.getPopulation());
 
-        // Slider değişince region'a yaz
-        securitySlider.addListener(e  -> { region.setSecurity(securitySlider.getValue());   return false; });
-        industrySlider.addListener(e  -> { region.setIndustry(industrySlider.getValue());   return false; });
-        healthSlider.addListener(e    -> { region.setHealth(healthSlider.getValue());       return false; });
-        educationSlider.addListener(e -> { region.setEducation(educationSlider.getValue()); return false; });
-        happinessSlider.addListener(e -> { region.setHappiness(happinessSlider.getValue()); return false; });
-        populationSlider.addListener(e-> { region.setPopulation(populationSlider.getValue());return false;});
+        securitySlider.addListener(e   -> { region.setSecurity(securitySlider.getValue());    return false; });
+        industrySlider.addListener(e   -> { region.setIndustry(industrySlider.getValue());    return false; });
+        healthSlider.addListener(e     -> { region.setHealth(healthSlider.getValue());        return false; });
+        educationSlider.addListener(e  -> { region.setEducation(educationSlider.getValue());  return false; });
+        happinessSlider.addListener(e  -> { region.setHappiness(happinessSlider.getValue());  return false; });
+        populationSlider.addListener(e -> { region.setPopulation(populationSlider.getValue()); return false; });
     }
 
     @Override

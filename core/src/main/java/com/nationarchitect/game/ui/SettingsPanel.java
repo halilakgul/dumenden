@@ -30,32 +30,31 @@ public class SettingsPanel extends UIPanel {
         if (skin == null) return;
 
         this.clear();
-        this.setBackground(makePanelBg());
         this.pad(20);
 
         // Başlık
-        Label title = makeLabel("SETTINGS", 0x222222FF, 1.4f, skin);
+        Label title = makeLabel("SETTINGS", 0x222222FF, 2.2f, skin);
         this.add(title).colspan(2).center().padBottom(16).row();
 
         // ── Music & Sound Effects ──
-        Label soundHeader = makeLabel("Music & Sound Effects", 0x222222FF, 1.0f, skin);
+        Label soundHeader = makeLabel("Music & Sound Effects", 0x222222FF, 1.6f, skin);
         this.add(soundHeader).colspan(2).left().padBottom(10).row();
 
-        this.add(makeLabel("Music:", 0x555555FF, 0.8f, skin)).left().width(160);
+        this.add(makeLabel("Music:", 0x555555FF, 1.3f, skin)).left().width(200);
         musicSlider = makeSlider();
         musicSlider.setValue(0.7f);
         this.add(musicSlider).width(220).height(18).padBottom(8).row();
 
-        this.add(makeLabel("Sound Effect:", 0x555555FF, 0.8f, skin)).left().width(160);
+        this.add(makeLabel("Sound Effect:", 0x555555FF, 1.3f, skin)).left().width(200);
         soundSlider = makeSlider();
         soundSlider.setValue(0.5f);
         this.add(soundSlider).width(220).height(18).padBottom(16).row();
 
         // ── Autosave ──
-        Label autosaveHeader = makeLabel("Autosave", 0x222222FF, 1.0f, skin);
+        Label autosaveHeader = makeLabel("Autosave", 0x222222FF, 1.6f, skin);
         this.add(autosaveHeader).colspan(2).left().padBottom(10).row();
 
-        this.add(makeLabel("Autosave:", 0x555555FF, 0.8f, skin)).left().width(160);
+        this.add(makeLabel("Autosave:", 0x555555FF, 1.3f, skin)).left().width(200);
         AnimatedMenuButton autosaveToggle = new AnimatedMenuButton("ON", skin);
         autosaveStatusLabel = makeLabel("ON", 0x00AA55FF, 0.8f, skin);
         autosaveToggle.addListener(new ClickListener() {
@@ -69,10 +68,10 @@ public class SettingsPanel extends UIPanel {
         });
         this.add(autosaveToggle).size(80, 36).left().padBottom(8).row();
 
-        this.add(makeLabel("Autosave Duration:", 0x555555FF, 0.8f, skin)).left().width(160);
+        this.add(makeLabel("Autosave Duration:", 0x555555FF, 1.3f, skin)).left().width(200);
         Table durationRow = new Table();
         AnimatedMenuButton minusBtn = new AnimatedMenuButton("-", skin);
-        autosaveDurationLabel = makeLabel("5 min", 0x333333FF, 0.8f, skin);
+        autosaveDurationLabel = makeLabel("5 min", 0x333333FF, 1.3f, skin);
         AnimatedMenuButton plusBtn = new AnimatedMenuButton("+", skin);
 
         minusBtn.addListener(new ClickListener() {
@@ -100,7 +99,7 @@ public class SettingsPanel extends UIPanel {
         this.add(durationRow).left().padBottom(16).row();
 
         // ── Key Bindings ──
-        Label keyHeader = makeLabel("Key Bindings", 0x222222FF, 1.0f, skin);
+        Label keyHeader = makeLabel("Key Bindings", 0x222222FF, 1.6f, skin);
         this.add(keyHeader).colspan(2).left().padBottom(10).row();
 
         addKeyRow("Zoom in:",       "Scroll Up",   skin);
@@ -116,8 +115,8 @@ public class SettingsPanel extends UIPanel {
     }
 
     private void addKeyRow(String label, String key, Skin skin) {
-        this.add(makeLabel(label, 0x555555FF, 0.8f, skin)).left().width(160);
-        Label keyLabel = makeLabel(key, 0x333333FF, 0.8f, skin);
+        this.add(makeLabel(label, 0x555555FF, 1.3f, skin)).left().width(200);
+        Label keyLabel = makeLabel(key, 0x333333FF, 1.3f, skin);
         Table keyBox = new Table();
         keyBox.setBackground(makeKeyBg());
         keyBox.pad(4, 10, 4, 10);
@@ -160,21 +159,10 @@ public class SettingsPanel extends UIPanel {
         return new Slider(0f, 1f, 0.01f, false, style);
     }
 
-    private TextureRegionDrawable makePanelBg() {
-        int w = 560, h = 780;
-        Pixmap pix = new Pixmap(w, h, Pixmap.Format.RGBA8888);
-        pix.setColor(new Color(0.2f, 0.25f, 0.45f, 0.97f));
-        pix.fill();
-        pix.setColor(new Color(0.5f, 0.55f, 0.8f, 1f));
-        pix.drawRectangle(0, 0, w, h);
-        pix.drawRectangle(1, 1, w - 2, h - 2);
-        TextureRegionDrawable d = new TextureRegionDrawable(new TextureRegion(new Texture(pix)));
-        pix.dispose();
-        return d;
-    }
+   
 
     private TextureRegionDrawable makeKeyBg() {
-        Pixmap pix = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        Pixmap pix = new Pixmap(5, 5, Pixmap.Format.RGBA8888);
         pix.setColor(new Color(0.35f, 0.4f, 0.6f, 1f));
         pix.fill();
         TextureRegionDrawable d = new TextureRegionDrawable(new TextureRegion(new Texture(pix)));
