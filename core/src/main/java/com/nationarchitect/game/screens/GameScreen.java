@@ -14,9 +14,13 @@ import com.nationarchitect.game.modules.GameMap;
 import com.nationarchitect.game.modules.MapModes;
 import com.nationarchitect.game.modules.Region;
 import com.nationarchitect.game.ui.AnimatedMenuButton;
+import com.nationarchitect.game.ui.BudgetPanel;
+import com.nationarchitect.game.ui.EconomyPanel;
 import com.nationarchitect.game.ui.MetricsPanel;
 import com.nationarchitect.game.ui.PoliciesPanel;
 import com.nationarchitect.game.ui.RegionalDataPanel;
+import com.nationarchitect.game.ui.TaxPanel;
+import com.nationarchitect.game.ui.EducationPanel;
 
 public class GameScreen extends BaseScreen {
 
@@ -31,7 +35,11 @@ public class GameScreen extends BaseScreen {
     private MapModes currentMapMode = MapModes.DEFAULT;
     private Region selectedRegion;
     private PoliciesPanel policiesPanel;
+    private BudgetPanel budgetPanel;
+    private TaxPanel taxPanel;
+    private EconomyPanel economyPanel;
 
+    private EducationPanel educationPanel;
     private RegionalDataPanel regionalDataPanel;
     private MetricsPanel metricsPanel;
 
@@ -96,12 +104,33 @@ public class GameScreen extends BaseScreen {
         stage.addActor(metricsPanel);
         policiesPanel = new PoliciesPanel(this);
         policiesPanel.buildLayout();
-        policiesPanel.setSize(500f, 600f); // Görseldeki orana göre boyut
+        policiesPanel.setSize(500f, 600f); 
         policiesPanel.setPosition(WIDTH / 2f - 250f, HEIGHT / 2f - 300f);
         stage.addActor(policiesPanel);
+        budgetPanel = new BudgetPanel(this);
+        budgetPanel.buildLayout();
+        budgetPanel.setSize(800f, 980f); 
+        budgetPanel.setPosition(WIDTH / 2f - 400f, HEIGHT / 2f - 490f);
+        stage.addActor(budgetPanel);
+        taxPanel = new TaxPanel(this);
+        stage.addActor(taxPanel); 
+        taxPanel.buildLayout(); 
+        taxPanel.setSize(800f, 980f);
+        taxPanel.setPosition(WIDTH / 2f - 400f, HEIGHT / 2f - 490f);
+        economyPanel = new EconomyPanel(this);
+        stage.addActor(economyPanel); 
+        economyPanel.buildLayout();   
+        economyPanel.setVisible(false); 
+        economyPanel.setSize(800f, 980f); 
+        economyPanel.setPosition(WIDTH / 2f - 400f, HEIGHT / 2f - 490f);
+
+        educationPanel = new EducationPanel(this);
+        educationPanel.buildLayout();
+        educationPanel.setSize(700f, 860f);
+        educationPanel.setPosition(WIDTH / 2f - 350f, HEIGHT / 2f - 430f);
+        stage.addActor(educationPanel);
     }
 
-    // --- MAP MODE MANTIĞI ---
 
     private void onMapModeClicked(MapModes mode) {
         if (mode == currentMapMode && mode != MapModes.DEFAULT) {
@@ -134,8 +163,6 @@ public class GameScreen extends BaseScreen {
         
         for (Region r : gameMap.getRegions()) {
             float value = 0;
-            
-            // Region.java içerisindeki güncel metot isimleri kullanıldı
             switch (mode) {
                 case SECURITY:   value = r.getSecurity(); break;
                 case HAPPINESS:  value = r.getHappiness(); break;
@@ -145,18 +172,14 @@ public class GameScreen extends BaseScreen {
                 default: break;
             }
 
-            // Değerleri 0-100 aralığından 0.0-1.0 aralığına normalize et
             float normValue = value / 100f;
 
-            // Kırmızı (Kötü) -> Yeşil (İyi) geçişi
             Color regionColor = new Color(1f - normValue, normValue, 0.2f, 0.5f); 
             pixmap.setColor(regionColor);
-            
-            // Bölge koordinatlarına (merkezine) çizim yap
+
             float centerX = r.getBounds().x + (r.getBounds().width / 2f);
             float centerY = r.getBounds().y + (r.getBounds().height / 2f);
-            
-            // libGDX Pixmap koordinatları (Y-down) olduğu için HEIGHT - Y kullanılır
+
             pixmap.fillCircle((int)centerX, (int)(MAP_HEIGHT - centerY), 100); 
         }
 
@@ -247,121 +270,189 @@ public class GameScreen extends BaseScreen {
         }
     }
 
-    private Table makeIconCell(String label, String iconPath) {
-        Table cell = new Table();
-        cell.setBackground(makeBarBg());
-        cell.pad(4);
-
-        if (Gdx.files.internal(iconPath).exists()) {
-            Image icon = new Image(new Texture(Gdx.files.internal(iconPath)));
-            cell.add(icon).size(36, 36).row();
-        }
-
-        Label.LabelStyle ls = new Label.LabelStyle();
-        ls.font = localSkin.getFont("default-font");
-        ls.fontColor = new Color(0x00E5FFFF);
-        Label lbl = new Label(label, ls);
-        lbl.setFontScale(0.5f);
-        cell.add(lbl);
-        return cell;
-    }
+    
 
     private void buildTopLeftBar() {
-        Table bar = new Table();
-        bar.setBackground(makeBarBg());
-        bar.pad(6);
+    Table bar = new Table();
+    bar.setBackground(makeBarBg());
+    bar.pad(10); // Dış boşluk artırıldı
 
-        String[][] buttons = {
-            {"POLICIES", "icons/policies_logo.png"},
-            {"BUDGET",   "icons/budget_logo.png"},
-            {"TAX",      "icons/tax_logo.png"},
-            {"METRIC",   "icons/metric.jpeg"},
-            {"ECONOMY",  "icons/economy_logo.png"}
-        };
+    String[][] buttons = {
+        {"icons/policies.jpeg", "POLICIES"},
+        {"icons/budget.jpeg",   "BUDGET"},
+        {"icons/tax.jpeg",      "TAX"},
+        {"icons/metric.jpeg",   "METRIC"},
+        {"icons/economy.jpeg",  "ECONOMY"}
+    };
 
-        for (String[] btn : buttons) {
-            Table cell = makeIconCell(btn[0], btn[1]);
-            final String lbl = btn[0];
-            cell.addListener(new ClickListener() {
-                @Override public void clicked(InputEvent e, float x, float y) {
-                    onTopLeftClicked(lbl);
-                }
-            });
-            bar.add(cell).size(100, 70).padRight(4);
-        }
-
-        bar.pack();
-        bar.setPosition(10f, HEIGHT - bar.getHeight() - 10f);
-        stage.addActor(bar);
+    for (String[] btn : buttons) {
+        Table cell = makeOnlyIconCell(btn[0]); 
+        final String actionLabel = btn[1];
+        
+        cell.addListener(new ClickListener() {
+            @Override 
+            public void clicked(InputEvent e, float x, float y) {
+                onTopLeftClicked(actionLabel);
+            }
+        });
+        // Hücre boyutu 100x100 yapıldı
+        bar.add(cell).size(100, 100).padRight(10); 
     }
+
+    bar.pack();
+    bar.setPosition(20f, HEIGHT - bar.getHeight() - 20f);
+    stage.addActor(bar);
+}
+
+private Table makeOnlyIconCell(String iconPath) {
+    Table cell = new Table();
+    cell.setBackground(makeBarBg());
+    cell.pad(6);
+    if (Gdx.files.internal(iconPath).exists()) {
+        Image icon = new Image(new Texture(Gdx.files.internal(iconPath)));
+        // İkon boyutu 80x80 yapıldı
+        cell.add(icon).size(80, 80).center(); 
+    } else {
+        Label placeholder = new Label("?", new Label.LabelStyle(localSkin.getFont("default-font"), Color.WHITE));
+        placeholder.setFontScale(1.5f);
+        cell.add(placeholder).center();
+    }
+    return cell;
+}
 
     private void buildTopRightBar() {
-        Table bar = new Table();
-        bar.setBackground(makeBarBg());
-        bar.pad(6);
+    Table bar = new Table();
+    bar.setBackground(makeBarBg());
+    bar.pad(10);
 
-        String[][] buttons = {
-            {"SECURITY",       "icons/security_logo.png"},
-            {"INDUSTRY",       "icons/industry_logo.png"},
-            {"HEALTH SERVICES","icons/health_status.png"},
-            {"EDUCATION",      "icons/education_logo.png"},
-            {"TRANSPORT",      "icons/transport_logo.png"},
-            {"INFRASTRUCTURE", "icons/infrastructure_logo.png"}
-        };
+    String[][] buttons = {
+        {"SECURITY",       "icons/security_logo.png"},
+        {"INDUSTRY",       "icons/industry_logo.png"},
+        {"HEALTH SERVICES","icons/health_status.png"},
+        {"EDUCATION",      "icons/education logo.jpeg"},
+        {"TRANSPORT",      "icons/transport_logo.png"},
+        {"INFRASTRUCTURE", "icons/infrastructure_logo.png"}
+    };
 
-        for (String[] btn : buttons) {
-            Table cell = makeIconCell(btn[0], btn[1]);
-            final String lbl = btn[0];
-            cell.addListener(new ClickListener() {
-                @Override public void clicked(InputEvent e, float x, float y) {
-                    Gdx.app.log("GameScreen", lbl + " clicked");
-                }
-            });
-            bar.add(cell).size(110, 70).padRight(4);
-        }
-
-        bar.pack();
-        bar.setPosition(WIDTH / 2f, HEIGHT - bar.getHeight() - 10f);
-        stage.addActor(bar);
+    for (String[] btn : buttons) {
+        Table cell = makeIconCell(btn[0], btn[1]); 
+        final String lbl = btn[0];
+        cell.addListener(new ClickListener() {
+            @Override public void clicked(InputEvent e, float x, float y) {
+                onTopRightClicked(lbl);
+            }
+        });
+        bar.add(cell).size(140, 100).padRight(6);
     }
 
+    bar.pack();
+    bar.setPosition(WIDTH - bar.getWidth() - 20f, HEIGHT - bar.getHeight() - 20f);
+    stage.addActor(bar);
+}
+
+private Table makeIconCell(String label, String iconPath) {
+    Table cell = new Table();
+    cell.setBackground(makeBarBg());
+    cell.pad(6);
+
+    if (Gdx.files.internal(iconPath).exists()) {
+        Image icon = new Image(new Texture(Gdx.files.internal(iconPath)));
+        cell.add(icon).size(50, 50).padBottom(4).row();
+    }
+
+    Label.LabelStyle ls = new Label.LabelStyle(localSkin.getFont("default-font"), new Color(0x00E5FFFF));
+    Label lbl = new Label(label, ls);
+    lbl.setFontScale(0.6f); // Yazı scale 0.45'ten 0.6'ya çıkarıldı
+    cell.add(lbl);
+    return cell;
+}
+
     private void onTopLeftClicked(String label) {
-        if ("METRIC".equals(label)) {
-            if (metricsPanel.isOpen()) metricsPanel.hide();
-            else metricsPanel.show();
-            } else if ("POLICIES".equals(label)) {
-            if (policiesPanel.isOpen()) policiesPanel.hide();
-            else policiesPanel.show();
+    if (policiesPanel != null) policiesPanel.hide();
+    if (metricsPanel != null) metricsPanel.hide();
+    if (budgetPanel != null) budgetPanel.hide();
+    if (taxPanel != null) taxPanel.hide();
+    if (economyPanel != null) economyPanel.hide();
+    if (educationPanel != null) educationPanel.hide();
+
+    switch (label) {
+        case "POLICIES":
+            policiesPanel.show();
+            Gdx.app.log("GameScreen", "Policies Panel Opened");
+            break;
+
+        case "METRIC":
+            if (selectedRegion != null) {
+                metricsPanel.loadRegion(selectedRegion);
+            }
+            metricsPanel.show();
+            Gdx.app.log("GameScreen", "Metrics Panel Opened");
+            break;
+
+        case "BUDGET":
+            budgetPanel.show(); 
+            Gdx.app.log("GameScreen", "Budget Panel Triggered");
+            break;
+
+        case "TAX":
+             taxPanel.show();
+            Gdx.app.log("GameScreen", "Tax Settings Triggered");
+            break;
+
+        case "ECONOMY":
+            economyPanel.show();
+            Gdx.app.log("GameScreen", "National Economy Overview Triggered");
+            break;
+
+        default:
+            Gdx.app.log("GameScreen", "Unknown Action: " + label);
+            break;
+    }
+}
+
+    private void onTopRightClicked(String label) {
+        if (policiesPanel != null) policiesPanel.hide();
+        if (metricsPanel != null) metricsPanel.hide();
+        if (budgetPanel != null) budgetPanel.hide();
+        if (taxPanel != null) taxPanel.hide();
+        if (economyPanel != null) economyPanel.hide();
+        if (educationPanel != null) educationPanel.hide();
+
+        switch (label) {
+            case "EDUCATION":
+                if (selectedRegion != null) educationPanel.setRegion(selectedRegion);
+                educationPanel.show();
+                Gdx.app.log("GameScreen", "Education Panel Opened");
+                break;
+            default:
+                Gdx.app.log("GameScreen", label + " clicked - TO DO");
+                break;
         }
     }
 
     private void buildTimeWidget() {
-        Table widget = new Table();
-        widget.setBackground(makeBarBg());
-        widget.pad(10);
+    Table widget = new Table();
+    widget.setBackground(makeBarBg());
+    widget.pad(15);
 
-        Label.LabelStyle ls = new Label.LabelStyle();
-        ls.font = localSkin.getFont("default-font");
-        ls.fontColor = new Color(0x00E5FFFF);
+    Label dateLabel = new Label("2/2026", new Label.LabelStyle(localSkin.getFont("default-font"), new Color(0x00E5FFFF)));
+    dateLabel.setFontScale(1.5f); // Tarih büyüdü
 
-        Label dateLabel = new Label("2/2026", ls);
-        dateLabel.setFontScale(1.1f);
+    AnimatedMenuButton resumeBtn = new AnimatedMenuButton("▶", localSkin);
+    AnimatedMenuButton pauseBtn  = new AnimatedMenuButton("⏸", localSkin);
+    AnimatedMenuButton slowBtn   = new AnimatedMenuButton("−", localSkin);
+    AnimatedMenuButton speedBtn  = new AnimatedMenuButton("+", localSkin);
 
-        AnimatedMenuButton resumeBtn = new AnimatedMenuButton("▶", localSkin);
-        AnimatedMenuButton pauseBtn  = new AnimatedMenuButton("⏸", localSkin);
-        AnimatedMenuButton slowBtn   = new AnimatedMenuButton("−", localSkin);
-        AnimatedMenuButton speedBtn  = new AnimatedMenuButton("+", localSkin);
+    widget.add(dateLabel).colspan(4).center().padBottom(12).row();
+    widget.add(resumeBtn).size(60, 60).padRight(6);
+    widget.add(pauseBtn).size(60, 60).padRight(6);
+    widget.add(slowBtn).size(60, 60).padRight(6);
+    widget.add(speedBtn).size(60, 60);
 
-        widget.add(dateLabel).colspan(4).center().padBottom(8).row();
-        widget.add(resumeBtn).size(44, 44).padRight(4);
-        widget.add(pauseBtn).size(44, 44).padRight(4);
-        widget.add(slowBtn).size(44, 44).padRight(4);
-        widget.add(speedBtn).size(44, 44);
-
-        widget.pack();
-        widget.setPosition(10f, 10f);
-        stage.addActor(widget);
-    }
+    widget.pack();
+    widget.setPosition(20f, 20f);
+    stage.addActor(widget);
+}
 
     @Override
     public void addListeners() {
@@ -378,6 +469,10 @@ public class GameScreen extends BaseScreen {
                     regionalDataPanel.loadRegion(clicked);
                     regionalDataPanel.show();
                     if (metricsPanel.isOpen) metricsPanel.loadRegion(clicked);
+                    if (educationPanel != null && educationPanel.isOpen) educationPanel.loadRegion(clicked);
+                    if (budgetPanel != null && budgetPanel.isOpen()) {
+                    budgetPanel.loadRegion(clicked);
+                }
                 }
             }
         });
@@ -399,6 +494,7 @@ public class GameScreen extends BaseScreen {
         if (bgTexture != null) bgTexture.dispose();
         if (mapTexture != null) mapTexture.dispose();
         if (overlayTexture != null) overlayTexture.dispose();
+        if (educationPanel != null) educationPanel.dispose();
     }
 
     @Override public void show() { super.show(); Gdx.input.setInputProcessor(stage); }

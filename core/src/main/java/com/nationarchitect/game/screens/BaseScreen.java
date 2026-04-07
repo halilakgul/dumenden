@@ -2,6 +2,7 @@ package com.nationarchitect.game.screens;
 
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
@@ -68,5 +69,6 @@ public abstract class BaseScreen implements Screen {
     public Skin getSkin() { return skin; }
     public Main getGame() { return game; }
 
-    public void refreshData() {};
+    public void refreshData() {}
+
 }

@@ -17,7 +17,6 @@ import java.util.HashMap;
 public class PoliciesPanel extends UIPanel {
 
     private Table infoTooltip;
-    private Label infoLabel;
     private HashMap<String, Boolean> policyStates;
     private Texture frameTex;
     private TextureRegionDrawable cellBg;
@@ -30,7 +29,6 @@ public class PoliciesPanel extends UIPanel {
         policyStates.put("Freedom of the Press", false);
         policyStates.put("Labor Unions", false);
         
-        // Hücre arka planını bir kez oluştur
         cellBg = makeDarkBg(0.02f, 0.08f, 0.15f, 0.6f);
     }
 
@@ -39,24 +37,20 @@ public class PoliciesPanel extends UIPanel {
         Skin skin = rootScreen.getSkin();
         this.clear();
 
-        // 1. Arka Plan Çerçevesi (Mevcut kod)
+        // 1. Arka Plan Çerçevesi
         if (Gdx.files.internal("backgrounds/pause frame.png").exists()) {
             frameTex = new Texture(Gdx.files.internal("backgrounds/pause frame.png"));
             this.setBackground(new TextureRegionDrawable(new TextureRegion(frameTex)));
-        } else {
-            // Eğer dosya yoksa düz renk yapalım ki panel görünür olsun
-            this.setBackground(makeDarkBg(0.01f, 0.05f, 0.1f, 0.95f));
         }
 
-        // Ana içerik tablosu
         Table content = new Table();
-        content.top().left().pad(30); // Paneli kenarlardan biraz açtık
+        content.top().pad(30); 
 
         // --- BAŞLIK BÖLÜMÜ ---
         Table header = new Table();
         Label titleLbl = new Label("POLICIES", skin);
-        titleLbl.setFontScale(1.6f); // Başlığı biraz büyüttük
-        titleLbl.setColor(new Color(0x00E5FFFF)); // Cyan rengi
+        titleLbl.setFontScale(1.6f); 
+        titleLbl.setColor(new Color(0x00E5FFFF));
 
         AnimatedMenuButton closeBtn = new AnimatedMenuButton("X", skin);
         closeBtn.addListener(new ClickListener() {
@@ -64,69 +58,68 @@ public class PoliciesPanel extends UIPanel {
         });
 
         header.add(titleLbl).expandX().left();
-        header.add(closeBtn).size(45); // Kapatma butonunu büyüttük
-        content.add(header).fillX().padBottom(30).row(); // Alt boşluğu artırdık
-
+        header.add(closeBtn).size(45); 
+        content.add(header).fillX().padBottom(35).row(); 
 
         // --- POLİTİKALAR LİSTESİ ---
+        // YAPI: addPolicyRow(parent, isim, ikon_yolu, etki_listesi, skin)
         
-        // Kafana göre ikon path'leri ve etkiler
-        addPolicyRow(content, "Free Transportation", "icons/policies/icon_transport.png", 
-            "[green]+ Public Happiness (+15%)\n[green]+ Economy Movement (+5%)\n[red]- Monthly Budget (-2000$)", skin);
+        /* İkonları şu klasörlere ekle:
+           1. Politika İkonları (Yazılı olanlar): assets/icons/policies/ klasörüne
+           2. Tooltip İkonları (Artı/Eksi): assets/icons/ui/ klasörüne (plus_icon.png ve minus_icon.png olarak)
+        */
+
+        addPolicyRow(content, "Free Transportation", "icons/freetransportation.png", 
+            new String[][]{
+                {"POSITIVE", "Public Happiness (+15%)"},
+                {"POSITIVE", "Economy Movement (+5%)"},
+                {"NEGATIVE", "Monthly Budget (-2000$)"}
+            }, skin);
             
-        addPolicyRow(content, "Government Transparency", "icons/policies/icon_transparency.png", 
-            "[green]- Corruption (-25%)\n[green]+ International Trust (+10%)\n[red]- State Security (-10%)", skin);
+        addPolicyRow(content, "Government Transparency", "icons/governmenttransparency.png", 
+            new String[][]{
+                {"POSITIVE", "Corruption (-25%)"},
+                {"NEGATIVE", "State Security (-10%)"}
+            }, skin);
             
-        addPolicyRow(content, "Freedom of the Press", "icons/policies/icon_press.png", 
-            "[green]+ Education Level (+10%)\n[green]+ Public Awareness (+15%)\n[red]- Government Control (-20%)", skin);
+        addPolicyRow(content, "Freedom of the Press", "icons/freedomofthepress.png", 
+            new String[][]{
+                {"POSITIVE", "Education Level (+10%)"},
+                {"NEGATIVE", "Government Control (-20%)"}
+            }, skin);
             
-        addPolicyRow(content, "Labor Unions", "icons/policies/icon_unions.png", 
-            "[green]+ Worker Happiness (+20%)\n[green]+ Minimum Wage Satisfaction\n[red]- Industrial Production (-10%)", skin);
+        addPolicyRow(content, "Labor Unions", "icons/laborunions.png", 
+            new String[][]{
+                {"POSITIVE", "Worker Happiness (+20%)"},
+                {"NEGATIVE", "Industrial Production (-10%)"}
+            }, skin);
 
         this.add(content).fill().expand();
 
-
-        // --- BÜYÜTÜLMÜŞ TOOLTIP (EFEKT PANELİ) ---
+        // --- TOOLTIP PANELİ (İkonlu İçerik İçin Hazır) ---
         infoTooltip = new Table();
-        // Daha belirgin bir arka plan
         infoTooltip.setBackground(makeDarkBg(0.0f, 0.02f, 0.05f, 0.95f)); 
-        infoTooltip.pad(25); // İç boşluğu artırdık
-        
-        infoLabel = new Label("", skin);
-        infoLabel.setFontScale(1.2f); // Yazıyı ciddi oranda büyüttük (1.2x)
-        infoLabel.setWrap(false); // Yazıların alt alta düzgün görünmesi için wrap kapalı
-        
-        infoTooltip.add(infoLabel).left();
+        infoTooltip.pad(25); 
         infoTooltip.setVisible(false);
         
-        // Tooltip'i panele ekle (en üst katman olarak)
         this.addActor(infoTooltip);
     }
 
-    private void addPolicyRow(Table parent, final String name, String iconPath, final String effects, Skin skin) {
+    private void addPolicyRow(Table parent, final String name, String iconPath, final String[][] effectData, final Skin skin) {
         Table row = new Table();
         row.setBackground(cellBg);
-        row.pad(15); // Satır içi boşluğu artırdık
+        row.pad(15); 
 
-        // 1. İkon Bölümü (Sabit genişlik)
         Table iconCell = new Table();
         if (Gdx.files.internal(iconPath).exists()) {
             Image icon = new Image(new Texture(Gdx.files.internal(iconPath)));
-            iconCell.add(icon).size(45, 45); // İkonları büyüttük
+            iconCell.add(icon).size(280, 70); 
         } else {
-            // İkon yoksa boşluk bırak ki yazılar hizalı kalsın
-            iconCell.add().size(45, 45);
+            iconCell.add().size(280, 70); // Path hatalıysa hizayı bozma
         }
-        row.add(iconCell).padRight(20);
+        row.add(iconCell).expandX().left().padRight(30);
 
-        // 2. Politika Adı (Sola hizalı, genişleyen)
-        Label nameLbl = new Label(name, skin);
-        nameLbl.setFontScale(1.1f); // Politika isimlerini biraz büyüttük
-        row.add(nameLbl).expandX().left();
-
-        // 3. Buton Bölümü (Sağa hizalı, sabit genişlik)
         final TextButton actionBtn = new TextButton(policyStates.get(name) ? "Cancel" : "Apply", skin);
-        // Buton stilini metne göre renklendir (isteğe bağlı)
         updateButtonStyle(actionBtn, policyStates.get(name));
         
         actionBtn.addListener(new ClickListener() {
@@ -141,8 +134,7 @@ public class PoliciesPanel extends UIPanel {
 
             @Override
             public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
-                // Mouse koordinatlarını al
-                showTooltip(effects, event.getStageX(), event.getStageY());
+                showIconicTooltip(effectData, event.getStageX(), event.getStageY(), skin);
             }
 
             @Override
@@ -151,45 +143,59 @@ public class PoliciesPanel extends UIPanel {
             }
         });
 
-        row.add(actionBtn).size(130, 45).padLeft(20); // Butonu büyüttük
-
-        parent.add(row).fillX().padBottom(12).row(); // Satırlar arası boşluğu artırdık
+        row.add(actionBtn).size(130, 50).right(); 
+        parent.add(row).fillX().padBottom(15).row(); 
     }
 
-    private void updateButtonStyle(TextButton btn, boolean isActive) {
-        if (isActive) {
-            btn.setColor(Color.RED); // İptal butonu kırmızımsı
-        } else {
-            btn.setColor(Color.GREEN); // Uygula butonu yeşilimsi
+    private void showIconicTooltip(String[][] effectData, float stageX, float stageY, Skin skin) {
+        infoTooltip.clear(); 
+        
+        for (String[] effect : effectData) {
+            String type = effect[0]; 
+            String desc = effect[1]; 
+            
+            // BURASI ÖNEMLİ: İkonları bu isimlerle assets/icons/ui altına at
+            String iconPath = type.equals("POSITIVE") ? "icons/plus sign.png" : "icons/minus sign.png";
+            Color textColor = type.equals("POSITIVE") ? Color.GREEN : Color.RED;
+
+            Table effectRow = new Table();
+            if (Gdx.files.internal(iconPath).exists()) {
+                Image icon = new Image(new Texture(Gdx.files.internal(iconPath)));
+                effectRow.add(icon).size(28, 28).padRight(12); // İkon boyutu büyütüldü
+            }
+            
+            Label lbl = new Label(desc, skin);
+            lbl.setFontScale(1.2f); // Yazı boyutu büyütüldü
+            lbl.setColor(textColor);
+            effectRow.add(lbl).left();
+            
+            infoTooltip.add(effectRow).left().padBottom(8).row();
         }
-    }
 
-    private void showTooltip(String text, float stageX, float stageY) {
-        infoLabel.setText(text);
-        infoTooltip.pack(); // Boyutu içeriğe göre güncelle
+        infoTooltip.pack();
         
-        // Konumlandırma: Mouse imlecinin sağ alt çaprazına, 
-        // imleci kapatmayacak şekilde daha uzağa koyuyoruz.
-        float offsetX = 30f; 
-        float offsetY = -20f; 
+        float localX = stageX - this.getX() + 45f;
+        float localY = stageY - this.getY() - 30f;
         
-        // Stage koordinatlarını panel içi koordinatlara çevir
-        float localX = stageX - this.getX() + offsetX;
-        float localY = stageY - this.getY() + offsetY;
-        
-        // Tooltip'in panel dışına taşmasını engelle (basit kontrol)
         if (localX + infoTooltip.getWidth() > this.getWidth()) {
-            localX = stageX - this.getX() - infoTooltip.getWidth() - offsetX; // Sola al
+            localX = stageX - this.getX() - infoTooltip.getWidth() - 45f; 
         }
         
         infoTooltip.setPosition(localX, localY);
         infoTooltip.setVisible(true);
-        infoTooltip.toFront(); // En üste getir
+        infoTooltip.toFront(); 
+    }
+
+    private void updateButtonStyle(TextButton btn, boolean isActive) {
+        if (isActive) {
+            btn.setColor(Color.RED); 
+        } else {
+            btn.setColor(Color.GREEN); 
+        }
     }
 
     private void applyPolicyEffects(String name, boolean active) {
         Gdx.app.log("Policy", name + " is now " + (active ? "Active" : "Inactive"));
-        // rootScreen.refreshData(); // Gerekirse GameScreen'i güncelle
     }
 
     private TextureRegionDrawable makeDarkBg(float r, float g, float b, float a) {
@@ -207,6 +213,5 @@ public class PoliciesPanel extends UIPanel {
     @Override
     public void dispose() { 
         if (frameTex != null) frameTex.dispose(); 
-        // cellBg içindeki texture'ı dispose etmeye gerek yok, Pixmap'i ettik.
     }
 }
